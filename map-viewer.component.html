@@ -1,0 +1,36 @@
+<div class="main-container">
+  <div class="controls mat-elevation-z2" role="region" aria-label="Map controls">
+    <mat-form-field appearance="outline">
+      <mat-label>Year</mat-label>
+      <mat-select [(value)]="yearSelected" (selectionChange)="updateGeoJson()" aria-label="Select year">
+        <mat-option *ngFor="let year of years" [value]="year">{{ year }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>District Type</mat-label>
+      <mat-select [(value)]="typeSelected" (selectionChange)="updateGeoJson()" aria-label="Select district type">
+        <mat-option *ngFor="let type of types" [value]="type">{{ type }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="flex-fill">
+      <mat-label>Search Address or Name</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+
+      <input
+        matInput
+        [(ngModel)]="searchQuery"
+        (keydown.enter)="searchLocation()"
+        placeholder="Enter address or place name"
+        aria-label="Search address or place name"
+      />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="searchLocation()" aria-label="Search for address or place">
+      Search
+    </button>
+  </div>
+
+  <div #mapElement class="map-container" role="region" aria-label="Interactive map of California districts"></div>
+</div>

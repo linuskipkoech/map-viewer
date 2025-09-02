@@ -1,0 +1,57 @@
+.main-container {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 5%; /* Adds padding-left and padding-right */
+  padding-top: 1rem;
+  box-sizing: border-box;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+}
+
+.controls mat-form-field {
+  min-width: 200px;
+  flex: 1 1 200px;
+}
+
+
+.controls .flex-fill {
+  flex: 2 1 300px;
+}
+
+.map-container {
+  width: 100%;
+  height: 600px;
+  margin-top: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.popup-info {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  max-width: 250px;
+
+  h3 {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    color: #1976d2;
+  }
+
+  .popup-row {
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  strong {
+    color: #333;
+    text-transform: capitalize;
+  }
+}
